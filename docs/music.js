@@ -56,7 +56,7 @@
   root.querySelector(".em-open").addEventListener("click",()=>openMusicSearch(query.value||lastQuery));
   function extractVideoId(raw){
     let u; try{u=new URL(raw.trim());}catch(_){return null;}
-    const host=u.hostname.replace(/^www\\./,"").toLowerCase();
+    const host=u.hostname.replace(/^www\./,"").toLowerCase();
     if(host==="youtu.be") return u.pathname.split("/").filter(Boolean)[0]||null;
     if(!["youtube.com","m.youtube.com","music.youtube.com","youtube-nocookie.com"].includes(host)) return null;
     const v=u.searchParams.get("v"); if(v)return v;
@@ -67,7 +67,7 @@
   root.querySelector(".em-load").addEventListener("submit",e=>{
     e.preventDefault();
     const id=extractVideoId(urlInput.value);
-    if(!id||!/^[\\w-]{11}$/.test(id)){status.textContent="URLを読み取れませんでした。YouTubeまたはYouTube Musicの曲のURLを貼り付けてください。";return;}
+    if(!id||!/^[\w-]{11}$/.test(id)){status.textContent="URLを読み取れませんでした。YouTubeまたはYouTube Musicの曲のURLを貼り付けてください。";return;}
     player.replaceChildren();
     const frame=document.createElement("iframe");
     frame.title="YouTube music playback";
